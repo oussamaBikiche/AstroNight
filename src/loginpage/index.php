@@ -4,6 +4,8 @@ require __DIR__ .'/../config/database.php';
 $stmt=$pdo->query('SELECT * FROM utilisateurs ');
 $utilisateurs=$stmt->fetchAll();
 
+
+// print_r($utilisateurs);
 ?>
 
 
@@ -74,33 +76,31 @@ $utilisateurs=$stmt->fetchAll();
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800/80">
-            <?php if(!empty($utilisateurs))
-              $message="ni utilisateurs disponible";
-              echo $message ;
-              exit;
-              ?>
+          
             <tr class="hover:bg-slate-800/40 transition">
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
                   <div class="h-9 w-9 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-medium">
                     A
                   </div>
-                  <div>
-                    <p class="font-medium text-white">Admin Astro</p>
-                    <p class="text-xs text-slate-500">#1</p>
+                  <?php foreach($utilisateurs AS $user): ?>
+               <td>
+                    <div>
+                    <p class="font-medium text-white"> <?=htmlspecialchars($user['nom'])?></p>
+                    <p class="text-xs text-slate-500">#<?=htmlspecialchars($user['id'])?></p>
                   </div>
                 </div>
               </td>
-              <td class="px-5 py-4 text-slate-300">admin@astronight.ma</td>
+              <td class="px-5 py-4 text-slate-300"><?=htmlspecialchars($user['email'])?></td>
               <td class="px-5 py-4">
                 <span class="inline-flex items-center rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-xs font-medium text-indigo-300 ring-1 ring-inset ring-indigo-500/30">
-                  admin
+                <?=htmlspecialchars($user['role'])?>
                 </span>
               </td>
               <td class="px-5 py-4">
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
                   <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                  Actif
+                  <?=htmlspecialchars($user['actif'])?>
                 </span>
               </td>
               <td class="px-5 py-4 text-right">
@@ -114,47 +114,14 @@ $utilisateurs=$stmt->fetchAll();
                 </div>
               </td>
             </tr>
-
+<?php endforeach ?>
             <tr class="hover:bg-slate-800/40 transition">
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
                   <div class="h-9 w-9 rounded-full bg-slate-700/60 text-slate-200 flex items-center justify-center font-medium">
                     Y
                   </div>
-                  <div>
-                    <p class="font-medium text-white">Youssef El Mansouri</p>
-                    <p class="text-xs text-slate-500">#2</p>
-                  </div>
-                </div>
-              </td>
-              <td class="px-5 py-4 text-slate-300">youssef@example.com</td>
-              <td class="px-5 py-4">
-                <span class="inline-flex items-center rounded-full bg-slate-700/60 px-2.5 py-0.5 text-xs font-medium text-slate-300 ring-1 ring-inset ring-slate-600/40">
-                  visiteur
-                </span>
-              </td>
-              <td class="px-5 py-4">
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
-                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                  Actif
-                </span>
-              </td>
-              <td class="px-5 py-4 text-right">
-                <div class="inline-flex items-center gap-2">
-                  <button class="rounded-md border border-slate-700 hover:border-slate-500 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 transition">
-                    Modifier
-                  </button>
-                  <button class="rounded-md border border-rose-500/30 hover:bg-rose-500/15 px-2.5 py-1 text-xs font-medium text-rose-300 transition">
-                    Supprimer
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
+              
     <!-- Modal Create / Edit (UI statique) -->
     <div class="rounded-xl bg-slate-900 border border-slate-800 p-6 max-w-xl">
       <div class="flex items-center justify-between mb-4">
